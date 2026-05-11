@@ -1,0 +1,27 @@
+syntax = "proto3";
+package notification;
+
+service NotificationService {
+  rpc GetNotifications(GetNotificationsRequest) returns (NotificationsResponse);
+  rpc GetNotification(GetNotificationRequest) returns (NotificationResponse);
+}
+
+message GetNotificationsRequest {
+  int32 user_id = 1;
+}
+
+message GetNotificationRequest {
+  string id = 1;
+}
+
+message NotificationResponse {
+  string id = 1;
+  int32 user_id = 2;
+  string message = 3;
+  string type = 4;
+  string created_at = 5;
+}
+
+message NotificationsResponse {
+  repeated NotificationResponse notifications = 1;
+}
